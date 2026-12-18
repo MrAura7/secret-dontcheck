@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071326">
+<title>The Christmas Scripture Quest</title>
+<style>
+:root{--navy:#071326;--navy2:#0d203b;--gold:#e8c477;--gold2:#f8e5b1;--muted:#b8c4d6;--panel:rgba(13,31,55,.88);--line:rgba(232,196,119,.25);--green:#538d72;--yellow:#b79543;--gray:#46536a}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:#f7f3e9;background:radial-gradient(ellipse at 50% 5%,#18365a 0%,#0b1b32 42%,#050d1b 100%);font-family:Georgia,'Times New Roman',serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.55;background-image:radial-gradient(1px 1px at 8% 18%,#fff 99%,transparent),radial-gradient(1px 1px at 23% 72%,#f6d994 99%,transparent),radial-gradient(1.5px 1.5px at 71% 23%,#fff 99%,transparent),radial-gradient(1px 1px at 88% 61%,#f6d994 99%,transparent),radial-gradient(1px 1px at 55% 84%,#fff 99%,transparent),radial-gradient(1px 1px at 40% 35%,#fff 99%,transparent);background-size:320px 260px}
+.stars{position:fixed;inset:0;pointer-events:none;overflow:hidden}.stars i{position:absolute;width:3px;height:3px;border-radius:50%;background:#ffe8ae;box-shadow:0 0 10px 2px #e8c477;animation:twinkle 3s infinite ease-in-out}.stars i:nth-child(1){top:16%;left:12%}.stars i:nth-child(2){top:28%;left:84%;animation-delay:.7s}.stars i:nth-child(3){top:70%;left:18%;animation-delay:1.4s}.stars i:nth-child(4){top:62%;left:91%;animation-delay:2s}.stars i:nth-child(5){top:10%;left:68%;animation-delay:1s}
+@keyframes twinkle{50%{opacity:.25;transform:scale(.65)}}
+main{position:relative;z-index:1;width:min(760px,92vw);margin:0 auto;padding:34px 0 48px}
+header{text-align:center;margin-bottom:26px}.eyebrow{letter-spacing:.24em;text-transform:uppercase;color:var(--gold);font:600 11px Arial,sans-serif}.brand{font-size:clamp(29px,6vw,48px);font-weight:normal;line-height:1.1;margin:12px 0 8px;color:var(--gold2);text-shadow:0 0 25px #d5a84c44}.subtitle{color:var(--muted);font:14px/1.6 Arial,sans-serif}
+.card{background:linear-gradient(145deg,rgba(17,39,68,.94),rgba(7,20,38,.94));border:1px solid var(--line);border-radius:20px;padding:clamp(22px,5vw,42px);box-shadow:0 22px 70px #0005;backdrop-filter:blur(8px)}
+.center{text-align:center}.star{font-size:62px;line-height:1.4;color:var(--gold);text-shadow:0 0 28px #e8c477aa}.section-title{font-size:clamp(25px,5vw,34px);font-weight:normal;color:var(--gold2);margin:8px 0 14px}.copy{font:15px/1.75 Arial,sans-serif;color:#d4dce7}.small{font:12px/1.6 Arial,sans-serif;color:var(--muted)}
+button{font:600 12px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;border:1px solid #e8c47788;border-radius:999px;padding:14px 22px;background:linear-gradient(135deg,#f0d18b,#c99b4c);color:#172238;cursor:pointer;transition:.2s;margin:8px 5px}
+button:hover{transform:translateY(-2px);box-shadow:0 7px 22px #e8c47733}button.secondary{background:transparent;color:var(--gold2);border-color:#e8c47766}button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.hidden{display:none!important}
+.progress-wrap{margin:0 0 18px;font:11px Arial,sans-serif;color:var(--muted);letter-spacing:.1em;text-transform:uppercase}
+.progress-label{display:flex;justify-content:space-between;margin-bottom:8px}.progress{height:5px;background:#ffffff18;border-radius:8px;overflow:hidden}.progress>div{height:100%;width:0;background:linear-gradient(90deg,#c99b4c,#f8e5b1);transition:width .4s}
+.stage-tag{font:11px Arial,sans-serif;color:var(--gold);letter-spacing:.16em;text-transform:uppercase}
+input[type=text]{width:min(100%,360px);padding:14px 16px;background:#061326;border:1px solid #8291a8;border-radius:10px;color:white;font:16px Arial,sans-serif;text-align:center;letter-spacing:.08em;text-transform:uppercase;margin:10px 0}
+.word-grid{display:grid;grid-template-columns:repeat(5,48px);gap:7px;justify-content:center;margin:24px auto}
+.tile{height:48px;border:1px solid #71809877;border-radius:5px;display:grid;place-items:center;font:bold 22px Arial,sans-serif;color:white;background:#142844}
+.tile.correct{background:var(--green);border-color:var(--green)}.tile.present{background:var(--yellow);border-color:var(--yellow)}.tile.absent{background:var(--gray);border-color:var(--gray)}
+.hint{border-left:2px solid var(--gold);padding:10px 14px;background:#e8c4770c;color:#e8dfca;font:14px/1.6 Arial,sans-serif;text-align:left;margin:18px 0;border-radius:0 8px 8px 0}
+.feedback{min-height:25px;color:var(--gold2);font:14px Arial,sans-serif;margin:10px}
+.clue{padding:15px 17px;border:1px solid #ffffff20;border-radius:10px;background:#07172b;margin:12px 0;text-align:left;font:14px/1.65 Arial,sans-serif;color:#e1e7ef}
+.clue strong{display:block;color:var(--gold);font:11px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;margin-bottom:5px}
+.verse{font-size:19px;line-height:1.65;color:var(--gold2);font-style:italic;margin:22px 0}.reference{font:12px Arial,sans-serif;letter-spacing:.12em;color:var(--gold);text-transform:uppercase}
+.final-star{font-size:84px;animation:glow 2.5s infinite alternate;text-shadow:0 0 22px #f5d88c,0 0 55px #e8c477}
+@keyframes glow{to{transform:scale(1.1);text-shadow:0 0 35px #fff1bd,0 0 85px #e8c477}}
+.signature{margin-top:28px;color:var(--gold2);font:italic 17px/1.8 Georgia,serif;white-space:pre-line}
+footer{text-align:center;margin-top:22px;color:#8392a8;font:11px Arial,sans-serif;letter-spacing:.08em}
+@media(max-width:420px){.word-grid{grid-template-columns:repeat(5,43px);gap:5px}.tile{height:43px}.card{padding:22px 17px}}
+</style>
+</head>
+<body>
+<div class="stars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+<main>
+<header><div class="eyebrow">A journey through the Christmas story</div><h1 class="brand">The Christmas<br>Scripture Quest</h1><div class="subtitle">Three puzzles. Three discoveries. One extraordinary story.</div></header>
+<div class="progress-wrap hidden" id="progressWrap"><div class="progress-label"><span id="progressText">Journey progress</span><span id="progressCount">0 of 3</span></div><div class="progress"><div id="progressBar"></div></div></div>
+<section class="card center" id="welcome">
+<div class="star">✦</div><div class="stage-tag">A Christmas challenge</div><h2 class="section-title">Follow the Star</h2>
+<p class="copy">Beneath the Bethlehem sky, a story of hope, promise, and peace awaits. Solve three Scripture-inspired puzzles to uncover the message at the heart of Christmas.</p>
+<p class="small">Take your time, use a hint whenever you need one, and enjoy the journey.</p>
+<button onclick="startGame()">Start Journey</button>
+</section>
+<section class="card center hidden" id="puzzle1">
+<div class="stage-tag">Puzzle 1 · The Word Challenge</div><h2 class="section-title">A Message of Christmas</h2>
+<p class="copy">Find the five-letter word connected to the message of Christmas. You have six attempts.</p>
+<div class="word-grid" id="wordGrid" aria-label="Word guesses"></div>
+<input id="wordInput" type="text" maxlength="5" autocomplete="off" placeholder="FIVE LETTERS" aria-label="Your five-letter guess">
+<div><button onclick="submitWord()">Submit Guess</button><button class="secondary" onclick="showHint(1)">Reveal Hint</button></div>
+<div class="feedback" id="wordFeedback" aria-live="polite"></div><div class="hint hidden" id="hint1">This is one of the blessings proclaimed by the angels when announcing the birth of Jesus.</div>
+</section>
+<section class="card center hidden" id="puzzle2">
+<div class="stage-tag">Puzzle 2 · The Biblical Detective</div><h2 class="section-title">Who Am I?</h2>
+<p class="copy">A person connected to the events surrounding the birth of Jesus is hidden in these clues. See if you can identify him.</p>
+<div id="clues"></div>
+<input id="personInput" type="text" autocomplete="off" placeholder="ENTER YOUR ANSWER" aria-label="Guess the biblical person">
+<div><button onclick="submitPerson()">Submit Answer</button><button class="secondary" onclick="revealClue()">Next Clue</button><button class="secondary" onclick="showHint(2)">Reveal Hint</button></div>
+<div class="feedback" id="personFeedback" aria-live="polite"></div><div class="hint hidden" id="hint2">I was the father of the man who prepared the way for Jesus.</div>
+</section>
+<section class="card center hidden" id="puzzle3">
+<div class="stage-tag">Puzzle 3 · The Prophecy</div><h2 class="section-title">A Promise Foretold</h2>
+<p class="copy">Isaiah prophesied about a child who would be born and a Son who would be given. Among the titles given to Him is a two-word title describing His divine wisdom and guidance.</p>
+<p class="verse">“For to us a child is born, to us a son is given ... and his name will be called ‘Wonderful Counselor ...’”</p>
+<div class="reference">Isaiah 9:6 · Revised Standard Version, Catholic Edition</div>
+<p class="copy">What is the two-word title?</p>
+<input id="prophecyInput" type="text" autocomplete="off" placeholder="TWO-WORD TITLE" aria-label="Your answer">
+<div><button onclick="submitProphecy()">Submit Answer</button><button class="secondary" onclick="showHint(3)">Reveal Hint</button></div>
+<div class="feedback" id="prophecyFeedback" aria-live="polite"></div><div class="hint hidden" id="hint3">The first word describes something extraordinary. The second describes someone who gives wise advice and guidance.</div>
+</section>
+<section class="card center hidden" id="reveal">
+<div class="final-star">✦</div><div class="stage-tag">The journey is complete</div><h2 class="section-title">The Light of Christmas</h2>
+<p class="copy">From the promise foretold by the prophets to the angels' announcement in Bethlehem, every clue points to the extraordinary gift of Jesus.</p>
+<p class="verse">“Glory to God in the highest, and on earth peace among men with whom he is pleased!”</p>
+<div class="reference">Luke 2:14 · Revised Standard Version, Catholic Edition</div>
+<p class="copy" style="margin-top:26px">Thank you for being such a wonderful teacher and for the guidance, encouragement, and knowledge you have shared. May God bless you with a joyful Christmas filled with peace, love, and happiness. Wishing you and your family a blessed Christmas and a wonderful New Year!</p>
+<div class="signature">With appreciation, from an amazing student of yours,<br>Aaron</div>
+<button onclick="restartGame()">Play Again</button>
+</section>
+<footer>MADE WITH APPRECIATION · MERRY CHRISTMAS</footer>
+</main>
+<script>
+const stages=['welcome','puzzle1','puzzle2','puzzle3','reveal'];let guesses=[],clueLevel=1,completed=0;
+function show(id){stages.forEach(s=>document.getElementById(s).classList.toggle('hidden',s!==id));}
+function updateProgress(){const w=document.getElementById('progressWrap');w.classList.toggle('hidden',completed===0);document.getElementById('progressCount').textContent=completed+' of 3';document.getElementById('progressBar').style.width=(completed/3*100)+'%';}
+function startGame(){show('puzzle1');updateProgress();drawGrid();}
+function showHint(n){document.getElementById('hint'+n).classList.remove('hidden');}
+function normalize(s){return s.toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Z]/g,'');}
+function drawGrid(){const g=document.getElementById('wordGrid');g.innerHTML='';for(let r=0;r<6;r++){for(let c=0;c<5;c++){const d=document.createElement('div');d.className='tile';if(guesses[r]){d.textContent=guesses[r].word[c];d.classList.add(guesses[r].colors[c]);}g.appendChild(d);}}}
+function submitWord(){const input=document.getElementById('wordInput'),word=normalize(input.value),fb=document.getElementById('wordFeedback');if(word.length!==5){fb.textContent='Please enter a five-letter word.';return;}if(guesses.length>=6)return;const answer='PEACE',remaining=answer.split(''),colors=Array(5).fill('absent');for(let i=0;i<5;i++){if(word[i]===answer[i]){colors[i]='correct';remaining[i]=null;}}for(let i=0;i<5;i++){if(colors[i]!=='correct'){const j=remaining.indexOf(word[i]);if(j!==-1){colors[i]='present';remaining[j]=null;}}}guesses.push({word,colors});drawGrid();input.value='';if(word===answer){fb.textContent='Correct! The word is PEACE.';completed=1;updateProgress();setTimeout(showPuzzle2,1100);}else if(guesses.length===6){fb.textContent='The answer was PEACE. Let’s continue the journey.';setTimeout(showPuzzle2,1700);}else{fb.textContent=(6-guesses.length)+' attempts remaining.';}}
+document.getElementById('wordInput').addEventListener('keydown',e=>{if(e.key==='Enter')submitWord();});
+function showPuzzle2(){show('puzzle2');renderClues();}
+const clueTexts=[
+'I belonged to the priestly division of Abijah and served God in the temple.',
+'An angel appeared to me while I was performing my priestly duties, bringing news that my wife would have a son.',
+'Because I did not believe the angel’s announcement, I became unable to speak. My voice returned when I confirmed my son’s name.'
+];
+function renderClues(){const box=document.getElementById('clues');box.innerHTML='';for(let i=0;i<clueLevel;i++){const d=document.createElement('div');d.className='clue';d.innerHTML='<strong>Clue '+(i+1)+'</strong>';d.append(document.createTextNode(clueTexts[i]));box.appendChild(d);}}
+function revealClue(){if(clueLevel<3){clueLevel++;renderClues();document.getElementById('personFeedback').textContent='Clue '+clueLevel+' revealed.';}else{document.getElementById('personFeedback').textContent='You have revealed all three clues. Take another guess!';}}
+function submitPerson(){const v=normalize(document.getElementById('personInput').value),fb=document.getElementById('personFeedback');if(v==='ZECHARIAH'||v==='ZACHARIAH'){fb.textContent='That’s right! Zechariah was the father of John the Baptist, who prepared the way for Jesus.';completed=2;updateProgress();setTimeout(()=>show('puzzle3'),1700);}else{fb.textContent='Not quite. Consider the clues and try again.';}}
+document.getElementById('personInput').addEventListener('keydown',e=>{if(e.key==='Enter')submitPerson();});
+function submitProphecy(){const v=normalize(document.getElementById('prophecyInput').value),fb=document.getElementById('prophecyFeedback');if(v==='WONDERFULCOUNSELLOR'||v==='WONDERFULCOUNSELOR'){fb.textContent='Correct! Isaiah calls Him Wonderful Counselor.';completed=3;updateProgress();setTimeout(()=>show('reveal'),1500);}else{fb.textContent='Not quite. Think of the two-word title describing extraordinary wisdom and guidance.';}}
+document.getElementById('prophecyInput').addEventListener('keydown',e=>{if(e.key==='Enter')submitProphecy();});
+function restartGame(){guesses=[];clueLevel=1;completed=0;['hint1','hint2','hint3'].forEach(id=>document.getElementById(id).classList.add('hidden'));['wordFeedback','personFeedback','prophecyFeedback'].forEach(id=>document.getElementById(id).textContent='');['wordInput','personInput','prophecyInput'].forEach(id=>document.getElementById(id).value='');updateProgress();show('welcome');drawGrid();}
+</script>
+</body></html>
