@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071426">
+<meta name="description" content="A Christmas coding mystery. Restore the North Pole's Christmas Algorithm with Python.">
+<title>The Christmas Algorithm | A Coding Mystery</title>
+<style>
+:root{--bg:#071426;--bg2:#0d2035;--panel:#10263c;--panel2:#132d43;--green:#75d6a1;--green2:#b0f0c9;--gold:#e5c27a;--gold2:#f5e4b8;--ink:#edf5f0;--muted:#a9bdc4;--line:#315064;--red:#ff9e91;--shadow:0 22px 65px #0006}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#17344a 0%,var(--bg) 58%,#040b14 100%);color:var(--ink);font-family:Georgia,'Times New Roman',serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.3;background-image:radial-gradient(1px 1px at 8% 18%,#fff 99%,transparent),radial-gradient(1px 1px at 23% 72%,#b8f4d0 99%,transparent),radial-gradient(1.5px 1.5px at 71% 23%,#fff 99%,transparent),radial-gradient(1px 1px at 88% 61%,#e5c27a 99%,transparent),radial-gradient(1px 1px at 55% 84%,#fff 99%,transparent);background-size:320px 260px}
+.snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}.snow i{position:absolute;top:-12px;width:4px;height:4px;border-radius:50%;background:#d9f2ed;opacity:.65;animation:fall 13s linear infinite}.snow i:nth-child(1){left:9%;animation-delay:-2s}.snow i:nth-child(2){left:24%;animation-delay:-8s;animation-duration:16s}.snow i:nth-child(3){left:41%;animation-delay:-5s}.snow i:nth-child(4){left:63%;animation-delay:-11s;animation-duration:17s}.snow i:nth-child(5){left:78%;animation-delay:-4s}.snow i:nth-child(6){left:92%;animation-delay:-9s;animation-duration:15s}
+@keyframes fall{to{transform:translate3d(35px,110vh,0);opacity:.1}}
+main{position:relative;z-index:1;width:min(820px,92vw);margin:0 auto;padding:22px 0 44px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;font:10px Arial,sans-serif;letter-spacing:.19em;text-transform:uppercase;color:var(--muted)}
+.sound{border:1px solid #527064;background:#10283b;color:var(--gold2);border-radius:30px;padding:9px 13px;font:11px Arial,sans-serif;cursor:pointer}
+header{text-align:center;padding:38px 12px 26px}
+.ornament{font-size:24px;color:var(--gold);letter-spacing:.5em}
+.eyebrow{font:10px Arial,sans-serif;letter-spacing:.25em;text-transform:uppercase;color:var(--green);margin:13px 0}
+h1{font-size:clamp(37px,7.5vw,64px);line-height:1.02;font-weight:normal;color:var(--gold2);margin:10px 0;text-shadow:0 0 28px #e5c27a22}
+.subtitle{font-size:clamp(14px,2.5vw,17px);line-height:1.6;color:var(--muted);font-style:italic}
+.card{background:linear-gradient(145deg,#132d43f2,#0b1d30f5);border:1px solid #456273;border-radius:20px;padding:clamp(20px,5vw,42px);box-shadow:var(--shadow);backdrop-filter:blur(8px)}
+.center{text-align:center}.hidden{display:none!important}
+h2{font-size:clamp(25px,5vw,35px);font-weight:normal;color:var(--gold2);margin:8px 0 14px}
+p{font:15px/1.8 Arial,sans-serif;color:#d1dfe1}
+.small{font:12px/1.7 Arial,sans-serif;color:var(--muted)}
+.tag{font:10px Arial,sans-serif;letter-spacing:.19em;text-transform:uppercase;color:var(--green)}
+.system{display:inline-flex;align-items:center;gap:8px;border:1px solid #d18b6570;background:#422a2b66;color:#ffc0a9;border-radius:30px;padding:8px 12px;font:10px Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.dot{width:7px;height:7px;border-radius:50%;background:#ff9e91;box-shadow:0 0 10px #ff9e91}
+button{font:600 11px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;border:1px solid #e5c27a;border-radius:999px;padding:14px 22px;background:linear-gradient(135deg,#f1d797,#c99e53);color:#15283a;cursor:pointer;transition:transform .2s,box-shadow .2s;margin:8px 5px}
+button:hover{transform:translateY(-2px);box-shadow:0 8px 24px #e5c27a33}
+button.secondary{background:transparent;color:var(--gold2);border-color:#607b7c}
+button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.progress-wrap{margin:0 0 18px;font:10px Arial,sans-serif;color:var(--muted);letter-spacing:.12em;text-transform:uppercase}
+.progress-label{display:flex;justify-content:space-between;gap:10px;margin-bottom:8px}
+.progress{height:5px;background:#ffffff18;border-radius:8px;overflow:hidden}
+.progress>div{height:100%;width:0;background:linear-gradient(90deg,var(--green),var(--gold));transition:width .5s}
+.stages{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:0 0 22px}
+.stage-chip{border:1px solid #456273;border-radius:12px;padding:10px 8px;text-align:center;color:var(--muted);font:10px/1.5 Arial,sans-serif;letter-spacing:.06em}
+.stage-chip.active{border-color:var(--gold);color:var(--gold2);background:#e5c27a12}
+.stage-chip.done{border-color:#75d6a1;color:#a8edc5}
+.stage-chip b{display:block;font-size:12px;margin-bottom:3px}
+.code-label{font:10px Arial,sans-serif;letter-spacing:.15em;text-transform:uppercase;color:#9fc5b4;margin:18px 0 8px}
+pre{margin:0;background:#06111d;border:1px solid #294355;border-radius:13px;padding:18px;overflow-x:auto;color:#e7f0ed;font:13px/1.75 Consolas,'Courier New',monospace;tab-size:4;white-space:pre}
+.kw{color:#c69bf2}.fn{color:#8ed4f2}.num{color:#f4c879}.str{color:#a5dfa9}.comment{color:#81969d}
+.question{font:15px/1.7 Arial,sans-serif;color:#e2ece9;margin:18px 0 10px}
+.answer-row{display:flex;gap:9px;align-items:stretch;margin-top:13px}
+.answer-row input{min-width:0;flex:1;background:#061522;border:1px solid #527064;border-radius:10px;padding:13px 14px;color:#fff;font:15px Consolas,'Courier New',monospace}
+.answer-row button{margin:0;white-space:nowrap}
+.feedback{min-height:25px;margin:10px 0 0;font:13px/1.6 Arial,sans-serif;color:var(--muted)}
+.feedback.good{color:#9be7b8}.feedback.bad{color:#ffb0a4}
+.hint{margin-top:13px}.hint button{padding:10px 15px;font-size:10px}
+.hint-text{margin:8px 0 0;padding:12px 14px;border-left:2px solid var(--gold);background:#e5c27a0c;border-radius:0 9px 9px 0;color:#d8e2dd;font:13px/1.65 Arial,sans-serif}
+.unlock{margin-top:18px;padding:14px;border:1px solid #75d6a155;background:#75d6a10c;border-radius:12px;color:#b7f0cb;font:13px/1.6 Arial,sans-serif}
+.final-line{color:var(--green2);font-weight:bold}
+.message{max-width:620px;margin:18px auto 0}
+.signature{color:var(--gold2);font-style:italic;margin-top:22px}
+footer{text-align:center;padding:20px 8px 0;color:#78909a;font:10px Arial,sans-serif;letter-spacing:.12em}
+@media(max-width:600px){main{width:min(94vw,520px);padding:13px 0 28px}.top{font-size:9px}header{padding:28px 6px 20px}.card{border-radius:16px;padding:21px 17px}.ornament{font-size:19px}pre{font-size:12px;padding:14px}.answer-row{flex-direction:column}.answer-row button{width:100%;margin:0}.stage-chip{font-size:9px;padding:9px 4px}p{font-size:14px}}
+@media(max-width:360px){h1{font-size:34px}.card{padding:18px 13px}.stages{gap:5px}.stage-chip{font-size:8px}.stage-chip b{font-size:11px}pre{font-size:11px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}.snow{display:none}}
+</style>
+</head>
+<body>
+<div class="snow" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<main>
+<div class="top"><span>North Pole Systems • Est. 1892</span><button class="sound" id="soundToggle" type="button" aria-pressed="false">♫ Sound: Off</button></div>
+<header>
+<div class="ornament">✦ ❄ ✦</div>
+<div class="eyebrow">A Christmas Coding Mystery</div>
+<h1>The Christmas<br>Algorithm</h1>
+<div class="subtitle">One corrupted program. Three challenges. One Christmas to save.</div>
+</header>
+
+<section class="card center" id="welcome">
+<div class="system"><span class="dot"></span> Critical system alert</div>
+<h2 style="margin-top:22px">The North Pole is offline.</h2>
+<p>It is Christmas Eve, and the North Pole's delivery system has suddenly stopped working. The central Christmas Algorithm has been corrupted, leaving the gift-sorting program unable to complete its work.</p>
+<p>Three sections of the Python system need to be restored. Trace the code, solve the logic, and repair the final algorithm before the deliveries can begin.</p>
+<p class="small">No timer. No penalties. Just Python, logic, and a little Christmas spirit.</p>
+<button id="startBtn" type="button">Enter the system</button>
+</section>
+
+<section id="game" class="hidden">
+<div class="progress-wrap"><div class="progress-label"><span>System restoration</span><span id="progressText">0 of 3 restored</span></div><div class="progress"><div id="progressBar"></div></div></div>
+<div class="stages" aria-label="Challenge progress">
+<div class="stage-chip active" id="chip1"><b>01</b>Variable Vault</div>
+<div class="stage-chip" id="chip2"><b>02</b>Loop Labyrinth</div>
+<div class="stage-chip" id="chip3"><b>03</b>Final Algorithm</div>
+</div>
+
+<section class="card" id="stage1">
+<div class="tag">Stage 01 • Python fundamentals</div>
+<h2>The Variable Vault</h2>
+<p>The gift counter has been scrambled. Several values change as the program runs. Follow each assignment in order and calculate the final output.</p>
+<div class="code-label">Recovered Python file • gift_counter.py</div>
+<pre><code>presents = <span class="num">12</span>
+elves = <span class="num">3</span>
+
+presents = presents * <span class="num">2</span>
+elves = elves + <span class="num">2</span>
+
+result = presents // elves
+remainder = presents % elves
+
+<span class="fn">print</span>(result + remainder)</code></pre>
+<div class="question"><b>What number does this program print?</b></div>
+<div class="answer-row"><input id="answer1" inputmode="numeric" autocomplete="off" aria-label="Stage one answer" placeholder="Enter the output"><button id="check1" type="button">Check output</button></div>
+<div class="feedback" id="feedback1" aria-live="polite"></div>
+<div class="hint"><button class="secondary" id="hintBtn1" type="button">Reveal one hint</button><div class="hint-text hidden" id="hint1">Work out the new values of <code>presents</code> and <code>elves</code> first. Then calculate integer division and the remainder separately.</div></div>
+<div class="unlock hidden" id="unlock1"> <b>Vault restored.</b> The gift counter is responding again. Stage 2 is now available.</div>
+</section>
+
+<section class="card hidden" id="stage2">
+<div class="tag">Stage 02 • Loops and conditions</div>
+<h2>The Loop Labyrinth</h2>
+<p>The sorting program processes seven numbered gift crates. Each pass through the loop changes the counter according to whether the crate number is even or odd. Trace every iteration carefully.</p>
+<div class="code-label">Recovered Python file • sorting_loop.py</div>
+<pre><code>gifts = <span class="num">0</span>
+
+<span class="kw">for</span> number <span class="kw">in</span> <span class="fn">range</span>(<span class="num">1</span>, <span class="num">8</span>):
+    <span class="kw">if</span> number % <span class="num">2</span> == <span class="num">0</span>:
+        gifts = gifts + number
+    <span class="kw">else</span>:
+        gifts = gifts + <span class="num">1</span>
+
+<span class="fn">print</span>(gifts)</code></pre>
+<div class="question"><b>What number is printed after the loop finishes?</b></div>
+<div class="answer-row"><input id="answer2" inputmode="numeric" autocomplete="off" aria-label="Stage two answer" placeholder="Enter the output"><button id="check2" type="button">Check output</button></div>
+<div class="feedback" id="feedback2" aria-live="polite"></div>
+<div class="hint"><button class="secondary" id="hintBtn2" type="button">Reveal one hint</button><div class="hint-text hidden" id="hint2">The loop uses the numbers 1 through 7. For even numbers, add the number itself. For odd numbers, add only 1.</div></div>
+<div class="unlock hidden" id="unlock2"><b>Sorting restored.</b> The crates are organized. One corrupted algorithm remains.</div>
+</section>
+
+<section class="card hidden" id="stage3">
+<div class="tag">Stage 03 • Debugging and algorithms</div>
+<h2>The Final Algorithm</h2>
+<p>The delivery route calculator is almost working, but one line has been corrupted. The intended rule is simple: add each odd-numbered stop once, and each even-numbered stop twice.</p>
+<p>Find the incorrect line and replace it with the correct Python statement. Enter the complete corrected line below.</p>
+<div class="code-label">Damaged Python file • delivery_route.py</div>
+<pre><code>route = <span class="num">0</span>
+
+<span class="kw">for</span> stop <span class="kw">in</span> <span class="fn">range</span>(<span class="num">1</span>, <span class="num">6</span>):
+    <span class="kw">if</span> stop % <span class="num">2</span> == <span class="num">0</span>:
+        route = route + stop
+    <span class="kw">else</span>:
+        route = route + stop
+
+<span class="fn">print</span>(route)</code></pre>
+<div class="question"><b>Replace the incorrect line with the corrected Python line.</b></div>
+<div class="answer-row"><input id="answer3" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Corrected Python line" placeholder="Type the corrected line"><button id="check3" type="button">Run repair</button></div>
+<div class="feedback" id="feedback3" aria-live="polite"></div>
+<div class="hint"><button class="secondary" id="hintBtn3" type="button">Reveal one hint</button><div class="hint-text hidden" id="hint3">Only the even-numbered stops need to be doubled. You only need to change the update inside the <code>if</code> branch. Keep the variable names the same.</div></div>
+<div class="unlock hidden" id="unlock3"><b>Algorithm repaired.</b> The route calculator is ready. The North Pole system is coming back online.</div>
+</section>
+</section>
+
+<section class="card center hidden" id="complete">
+<div class="ornament">✦ ❄ ✦</div>
+<div class="tag">System status • Fully restored</div>
+<h2>Christmas is saved.</h2>
+<div class="system" style="border-color:#75d6a177;background:#75d6a111;color:#b0f0c9"><span class="dot" style="background:#75d6a1;box-shadow:0 0 10px #75d6a1"></span> All systems operational</div>
+<p>The three corrupted sections have been restored. The delivery algorithm is running, the presents are sorted, and the North Pole is back on schedule.</p>
+<p class="final-line" style="font-size:clamp(19px,4vw,25px)">Christmas Spirit = Logic + Creativity + A Little Python</p>
+<div class="message">
+<p>Dear Mr. Gallo,</p>
+<p>Thank you for your teaching, patience, and encouragement throughout the year. Your lessons have helped us develop our problem-solving skills and see how creativity and logic come together through computer science.</p>
+<p>Thank you for making learning about programming an enjoyable challenge. May your Christmas be filled with smooth-running programs, zero bugs, and an infinite amount of joy!</p>
+<p>Wishing you and your family a wonderful Christmas and a blessed New Year.</p>
+<p class="signature">With appreciation,<br>from an amazing student of yours,<br>Aaron</p>
+</div>
+<button id="replayBtn" type="button">Replay the mystery</button>
+</section>
+<footer>BUILT WITH A LITTLE CHRISTMAS SPIRIT • NORTH POLE SYSTEMS</footer>
+</main>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+let soundOn=false,ctx=null,stage=0;
+function tone(kind){
+ if(!soundOn)return;
+ try{
+  ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();
+  if(ctx.state==='suspended')ctx.resume();
+  const now=ctx.currentTime;
+  const notes=kind==='success'?[523.25,659.25,783.99]:kind==='unlock'?[392,523.25,659.25,783.99]:[523.25,659.25,783.99,1046.5];
+  notes.forEach((freq,i)=>{
+   const osc=ctx.createOscillator(),gain=ctx.createGain();
+   osc.type='sine';osc.frequency.value=freq;
+   gain.gain.setValueAtTime(.0001,now+i*.12);
+   gain.gain.exponentialRampToValueAtTime(.09,now+i*.12+.025);
+   gain.gain.exponentialRampToValueAtTime(.0001,now+i*.12+.22);
+   osc.connect(gain);gain.connect(ctx.destination);
+   osc.start(now+i*.12);osc.stop(now+i*.12+.24);
+  });
+ }catch(e){}
+}
+$('soundToggle').addEventListener('click',function(){
+ soundOn=!soundOn;this.textContent=soundOn?'♫ Sound: On':'♫ Sound: Off';this.setAttribute('aria-pressed',String(soundOn));if(soundOn)tone('success');
+});
+function updateProgress(){
+ $('progressText').textContent=stage+' of 3 restored';
+ $('progressBar').style.width=(stage/3*100)+'%';
+ for(let i=1;i<=3;i++){
+  const chip=$('chip'+i);chip.classList.toggle('done',i<=stage);chip.classList.toggle('active',i===stage+1&&stage<3);
+ }
+}
+function revealNext(current){
+ stage=current;updateProgress();
+ $('unlock'+current).classList.remove('hidden');
+ tone('unlock');
+ if(current<3){$('stage'+(current+1)).classList.remove('hidden');setTimeout(()=>$('stage'+(current+1)).scrollIntoView({behavior:'smooth',block:'start'}),120);}
+ else{$('game').classList.add('hidden');$('complete').classList.remove('hidden');tone('final');window.scrollTo({top:0,behavior:'smooth'});}
+}
+function checkNumber(n,expected){
+ const input=$('answer'+n),feedback=$('feedback'+n);
+ const value=input.value.trim();
+ if(value===''){feedback.textContent='Enter your answer first.';feedback.className='feedback bad';return;}
+ if(Number(value)===expected){
+  feedback.textContent='Correct. The output matches the system records.';feedback.className='feedback good';input.disabled=true;$('check'+n).disabled=true;$('check'+n).style.opacity='.5';revealNext(n);
+ }else{feedback.textContent='Not quite. Trace the assignments and try again. There is no penalty.';feedback.className='feedback bad';tone('');}
+}
+$('startBtn').addEventListener('click',()=>{$('welcome').classList.add('hidden');$('game').classList.remove('hidden');$('stage1').scrollIntoView({behavior:'smooth',block:'start'});});
+$('check1').addEventListener('click',()=>checkNumber(1,8));
+$('check2').addEventListener('click',()=>checkNumber(2,16));
+$('answer1').addEventListener('keydown',e=>{if(e.key==='Enter')checkNumber(1,8)});
+$('answer2').addEventListener('keydown',e=>{if(e.key==='Enter')checkNumber(2,16)});
+$('check3').addEventListener('click',()=>{
+ const value=$('answer3').value.trim().replace(/\s+/g,' ');
+ const expected='route = route + stop * 2';
+ const feedback=$('feedback3');
+ if(!value){feedback.textContent='Enter the corrected Python line first.';feedback.className='feedback bad';return;}
+ if(value===expected||value==='route += stop * 2'){
+  feedback.textContent='Correct. The even-numbered stops are now doubled. The algorithm is repaired.';feedback.className='feedback good';$('answer3').disabled=true;$('check3').disabled=true;$('check3').style.opacity='.5';revealNext(3);
+ }else{feedback.textContent='That line does not quite match the intended rule. Check which stops need to be doubled, then try again.';feedback.className='feedback bad';}
+});
+$('answer3').addEventListener('keydown',e=>{if(e.key==='Enter')$('check3').click();});
+for(let i=1;i<=3;i++){
+ $('hintBtn'+i).addEventListener('click',function(){
+  $('hint'+i).classList.remove('hidden');this.textContent='Hint revealed';this.disabled=true;this.style.opacity='.55';
+ });
+}
+$('replayBtn').addEventListener('click',()=>{
+ stage=0;
+ $('complete').classList.add('hidden');$('welcome').classList.remove('hidden');
+ for(let i=1;i<=3;i++){
+  $('stage'+i).classList.toggle('hidden',i!==1);
+  $('unlock'+i).classList.add('hidden');
+  $('feedback'+i).textContent='';$('feedback'+i).className='feedback';
+  $('hint'+i).classList.add('hidden');$('hintBtn'+i).disabled=false;$('hintBtn'+i).textContent='Reveal one hint';$('hintBtn'+i).style.opacity='1';
+  const input=$('answer'+i);input.disabled=false;input.value='';
+  $('check'+i).disabled=false;$('check'+i).style.opacity='1';
+ }
+ updateProgress();window.scrollTo({top:0,behavior:'smooth'});
+});
+updateProgress();
+})();
+</script>
+</body>
+</html>
