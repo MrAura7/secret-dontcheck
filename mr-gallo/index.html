@@ -96,6 +96,40 @@ body.playing main{padding-top:12px}
 body.playing .card{padding:19px 16px}.top{gap:10px;flex-wrap:wrap;font-size:10px;letter-spacing:.12em}header{padding:28px 6px 20px}.card{border-radius:16px;padding:21px 17px}.ornament{font-size:19px}pre{font-size:12px;padding:14px}.answer-row{flex-direction:column}.answer-row input{width:100%;font-size:16px}.answer-row button{width:100%;min-height:44px;margin:0}.stage-chip{font-size:9px;padding:9px 4px}p{font-size:14px}}
 @media(max-width:360px){main{width:calc(100% - 22px)}
 body.playing .card{padding:17px 12px}h1{font-size:34px}.card{padding:18px 13px}.stages{gap:5px}.stage-chip{font-size:8px}.stage-chip b{font-size:11px}pre{font-size:11px}}
+
+/* Extra-compact challenge screens */
+body.playing .progress-wrap{margin-bottom:8px}
+body.playing .stages{margin-bottom:9px}
+body.playing .card{padding:20px 28px}
+body.playing h2{margin:4px 0 7px;font-size:27px}
+body.playing p{margin:6px 0;font-size:12.5px;line-height:1.42}
+body.playing .tag{font-size:9px}
+body.playing .code-label{margin:8px 0 5px;font-size:9px}
+body.playing pre{padding:10px 12px;font-size:11px;line-height:1.42}
+body.playing .question{margin:8px 0 5px;font-size:13px;line-height:1.45}
+body.playing .answer-row{margin-top:8px;gap:7px}
+body.playing .answer-row input{padding:10px 12px;font-size:14px}
+body.playing .answer-row button{padding:11px 16px}
+body.playing .feedback{min-height:19px;margin:6px 0 0;font-size:12px}
+body.playing .hint{margin-top:5px}
+body.playing .hint button{padding:8px 12px}
+body.playing .hint-text{margin-top:5px;padding:8px 11px;font-size:12px;line-height:1.4}
+body.playing .unlock{margin-top:7px;padding:8px 11px;font-size:12px}
+@media(max-width:600px){
+ body.playing .card{padding:15px 14px}
+ body.playing h2{font-size:25px}
+ body.playing p{font-size:12px;line-height:1.4}
+ body.playing pre{padding:9px 10px;font-size:10.5px;line-height:1.4}
+ body.playing .answer-row{gap:6px}
+ body.playing .answer-row input{padding:10px 11px}
+ body.playing .answer-row button{min-height:40px;padding:10px 14px}
+}
+@media(max-width:360px){
+ body.playing .card{padding:13px 10px}
+ body.playing h2{font-size:23px}
+ body.playing pre{font-size:10px}
+}
+
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}.snow{display:none}}
 </style>
 </head>
