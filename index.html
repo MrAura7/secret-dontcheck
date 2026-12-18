@@ -37,6 +37,44 @@ input[type=text]{width:min(100%,360px);padding:14px 16px;background:#061326;bord
 footer{text-align:center;margin-top:22px;color:#8392a8;font:11px Arial,sans-serif;letter-spacing:.08em}
 @media(max-width:420px){.word-grid{grid-template-columns:repeat(5,43px);gap:5px}.tile{height:43px}.card{padding:22px 17px}}
 
+
+/* Responsive layout refinements */
+html{ -webkit-text-size-adjust:100%; }
+main,header,.card{min-width:0}
+.card,.clue,.hint{overflow-wrap:anywhere}
+input[type=text]{max-width:100%;box-sizing:border-box}
+button{max-width:100%;min-height:44px;touch-action:manipulation}
+#soundToggle{min-height:40px;touch-action:manipulation}
+.word-grid{max-width:100%}
+@media(max-width:600px){
+  main{width:min(100% - 28px,760px);padding:76px 0 34px}
+  header{padding:0 4px;margin-bottom:20px}
+  .eyebrow{font-size:10px;letter-spacing:.18em}
+  .brand{font-size:clamp(27px,8vw,40px);line-height:1.12}
+  .subtitle{font-size:13px}
+  .card{padding:24px 18px;border-radius:16px}
+  .star{font-size:50px}
+  .section-title{font-size:clamp(23px,6.5vw,30px)}
+  .copy{font-size:14px;line-height:1.7}
+  .verse{font-size:17px;line-height:1.6}
+  .clue{padding:13px 14px;font-size:13px}
+  .hint{font-size:13px}
+  button{padding:13px 17px;margin:7px 3px;font-size:11px;letter-spacing:.08em}
+  input[type=text]{width:100%;font-size:16px;letter-spacing:.05em}
+  .final-star{font-size:68px}
+  footer{font-size:10px;line-height:1.6}
+}
+@media(max-width:360px){
+  main{width:calc(100% - 22px);padding-top:72px}
+  .card{padding:20px 13px}
+  .word-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;width:min(100%,230px)}
+  .tile{height:auto;aspect-ratio:1;font-size:19px}
+  #soundToggle{top:10px;right:10px;padding:8px 11px;font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+
 #soundToggle{position:fixed;top:14px;right:14px;z-index:5;border:1px solid #e8c47788;border-radius:999px;padding:9px 13px;background:#0d203b;color:#f8e5b1;font:11px Arial,sans-serif;cursor:pointer}
 </style>
 </head>
