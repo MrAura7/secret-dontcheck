@@ -36,9 +36,11 @@ input[type=text]{width:min(100%,360px);padding:14px 16px;background:#061326;bord
 .signature{margin-top:28px;color:var(--gold2);font:italic 17px/1.8 Georgia,serif;white-space:pre-line}
 footer{text-align:center;margin-top:22px;color:#8392a8;font:11px Arial,sans-serif;letter-spacing:.08em}
 @media(max-width:420px){.word-grid{grid-template-columns:repeat(5,43px);gap:5px}.tile{height:43px}.card{padding:22px 17px}}
+
+#soundToggle{position:fixed;top:14px;right:14px;z-index:5;border:1px solid #e8c47788;border-radius:999px;padding:9px 13px;background:#0d203b;color:#f8e5b1;font:11px Arial,sans-serif;cursor:pointer}
 </style>
 </head>
-<body>
+<body>\n<button id="soundToggle" type="button" aria-pressed="false">♪ Sound: Off</button>
 <div class="stars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
 <main>
 <header><div class="eyebrow">A journey through the Christmas story</div><h1 class="brand">The Christmas<br>Scripture Quest</h1><div class="subtitle">Three puzzles. Three discoveries. One extraordinary story.</div></header>
@@ -109,5 +111,12 @@ document.getElementById('personInput').addEventListener('keydown',e=>{if(e.key==
 function submitProphecy(){const v=normalize(document.getElementById('prophecyInput').value),fb=document.getElementById('prophecyFeedback');if(v==='WONDERFULCOUNSELLOR'||v==='WONDERFULCOUNSELOR'){fb.textContent='Correct! Isaiah calls Him Wonderful Counselor.';completed=3;updateProgress();setTimeout(()=>show('reveal'),1500);}else{fb.textContent='Not quite. Think of the two-word title describing extraordinary wisdom and guidance.';}}
 document.getElementById('prophecyInput').addEventListener('keydown',e=>{if(e.key==='Enter')submitProphecy();});
 function restartGame(){guesses=[];clueLevel=1;completed=0;['hint1','hint2','hint3'].forEach(id=>document.getElementById(id).classList.add('hidden'));['wordFeedback','personFeedback','prophecyFeedback'].forEach(id=>document.getElementById(id).textContent='');['wordInput','personInput','prophecyInput'].forEach(id=>document.getElementById(id).value='');updateProgress();show('welcome');drawGrid();}
+</script>
+<script>
+(()=>{let on=false,ctx=null;const toggle=document.getElementById('soundToggle');if(!toggle)return;
+toggle.addEventListener('click',async()=>{on=!on;toggle.textContent='♪ Sound: '+(on?'On':'Off');toggle.setAttribute('aria-pressed',String(on));if(on){const C=window.AudioContext||window.webkitAudioContext;if(C){ctx=ctx||new C();if(ctx.state==='suspended')await ctx.resume();play([659.25,830.61]);}}});
+function play(freqs){if(!on||!ctx)return;const t=ctx.currentTime;freqs.forEach((f,i)=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,t+i*.11);g.gain.exponentialRampToValueAtTime(.045,t+i*.11+.025);g.gain.exponentialRampToValueAtTime(.0001,t+i*.11+.36);o.connect(g);g.connect(ctx.destination);o.start(t+i*.11);o.stop(t+i*.11+.38);});}
+document.addEventListener('click',e=>{if(e.target.closest('button')&&e.target!==toggle)play([587.33,739.99]);});
+})();
 </script>
 </body></html>
