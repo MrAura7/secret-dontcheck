@@ -14,7 +14,9 @@ body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#173
 body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.3;background-image:radial-gradient(1px 1px at 8% 18%,#fff 99%,transparent),radial-gradient(1px 1px at 23% 72%,#b8f4d0 99%,transparent),radial-gradient(1.5px 1.5px at 71% 23%,#fff 99%,transparent),radial-gradient(1px 1px at 88% 61%,#e5c27a 99%,transparent),radial-gradient(1px 1px at 55% 84%,#fff 99%,transparent);background-size:320px 260px}
 .snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}.snow i{position:absolute;top:-12px;width:4px;height:4px;border-radius:50%;background:#d9f2ed;opacity:.65;animation:fall 13s linear infinite}.snow i:nth-child(1){left:9%;animation-delay:-2s}.snow i:nth-child(2){left:24%;animation-delay:-8s;animation-duration:16s}.snow i:nth-child(3){left:41%;animation-delay:-5s}.snow i:nth-child(4){left:63%;animation-delay:-11s;animation-duration:17s}.snow i:nth-child(5){left:78%;animation-delay:-4s}.snow i:nth-child(6){left:92%;animation-delay:-9s;animation-duration:15s}
 @keyframes fall{to{transform:translate3d(35px,110vh,0);opacity:.1}}
-main{position:relative;z-index:1;width:min(820px,92vw);margin:0 auto;padding:22px 0 44px}
+main{position:relative;z-index:1;width:min(760px,92vw);margin:0 auto;padding:22px 0 32px}
+body.playing header{display:none}
+body.playing main{padding-top:14px}
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px;font:10px Arial,sans-serif;letter-spacing:.19em;text-transform:uppercase;color:var(--muted)}
 .sound{border:1px solid #527064;background:#10283b;color:var(--gold2);border-radius:30px;padding:9px 13px;font:11px Arial,sans-serif;cursor:pointer}
 header{text-align:center;padding:38px 12px 26px}
@@ -62,6 +64,16 @@ footer{text-align:center;padding:20px 8px 0;color:#78909a;font:10px Arial,sans-s
 /* Desktop proportions matched to the other teacher experiences */
 @media(min-width:601px){
 main{width:min(760px,92vw);padding:22px 0 32px}
+body.playing .progress-wrap{margin-bottom:10px}
+body.playing .stages{margin-bottom:12px}
+body.playing .card{padding:25px 34px}
+body.playing h2{font-size:30px}
+body.playing p{margin:8px 0;font-size:13px;line-height:1.5}
+body.playing pre{padding:12px;font-size:11px;line-height:1.5}
+body.playing .code-label{margin:10px 0 6px}
+body.playing .question{margin:10px 0 6px}
+body.playing .hint{margin-top:8px}
+body.playing .unlock{margin-top:10px;padding:10px}
 header{padding:14px 12px 12px}
 .ornament{font-size:23px}
 h1{font-size:clamp(34px,5vw,48px);line-height:1.08;margin:7px 0}
@@ -78,8 +90,12 @@ pre{padding:15px;font-size:12px;line-height:1.65}
 .stages{margin-bottom:16px}
 footer{padding-top:16px}
 }
-@media(max-width:600px){main{width:calc(100% - 28px);max-width:520px;padding:20px 0 34px}.top{gap:10px;flex-wrap:wrap;font-size:10px;letter-spacing:.12em}header{padding:28px 6px 20px}.card{border-radius:16px;padding:21px 17px}.ornament{font-size:19px}pre{font-size:12px;padding:14px}.answer-row{flex-direction:column}.answer-row input{width:100%;font-size:16px}.answer-row button{width:100%;min-height:44px;margin:0}.stage-chip{font-size:9px;padding:9px 4px}p{font-size:14px}}
-@media(max-width:360px){main{width:calc(100% - 22px)}h1{font-size:34px}.card{padding:18px 13px}.stages{gap:5px}.stage-chip{font-size:8px}.stage-chip b{font-size:11px}pre{font-size:11px}}
+@media(max-width:600px){main{width:calc(100% - 28px);max-width:520px;padding:20px 0 34px}
+body.playing header{display:none}
+body.playing main{padding-top:12px}
+body.playing .card{padding:19px 16px}.top{gap:10px;flex-wrap:wrap;font-size:10px;letter-spacing:.12em}header{padding:28px 6px 20px}.card{border-radius:16px;padding:21px 17px}.ornament{font-size:19px}pre{font-size:12px;padding:14px}.answer-row{flex-direction:column}.answer-row input{width:100%;font-size:16px}.answer-row button{width:100%;min-height:44px;margin:0}.stage-chip{font-size:9px;padding:9px 4px}p{font-size:14px}}
+@media(max-width:360px){main{width:calc(100% - 22px)}
+body.playing .card{padding:17px 12px}h1{font-size:34px}.card{padding:18px 13px}.stages{gap:5px}.stage-chip{font-size:8px}.stage-chip b{font-size:11px}pre{font-size:11px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}.snow{display:none}}
 </style>
 </head>
@@ -231,8 +247,18 @@ function revealNext(current){
  stage=current;updateProgress();
  $('unlock'+current).classList.remove('hidden');
  tone('unlock');
- if(current<3){$('stage'+(current+1)).classList.remove('hidden');setTimeout(()=>$('stage'+(current+1)).scrollIntoView({behavior:'smooth',block:'start'}),120);}
- else{$('game').classList.add('hidden');$('complete').classList.remove('hidden');tone('final');window.scrollTo({top:0,behavior:'smooth'});}
+ setTimeout(()=>{
+  $('stage'+current).classList.add('hidden');
+  if(current<3){
+   $('stage'+(current+1)).classList.remove('hidden');
+   window.scrollTo({top:0,behavior:'smooth'});
+  }else{
+   $('game').classList.add('hidden');
+   $('complete').classList.remove('hidden');
+   tone('final');
+   window.scrollTo({top:0,behavior:'smooth'});
+  }
+ },650);
 }
 function checkNumber(n,expected){
  const input=$('answer'+n),feedback=$('feedback'+n);
@@ -242,7 +268,7 @@ function checkNumber(n,expected){
   feedback.textContent='Correct. The output matches the system records.';feedback.className='feedback good';input.disabled=true;$('check'+n).disabled=true;$('check'+n).style.opacity='.5';revealNext(n);
  }else{feedback.textContent='Not quite. Trace the assignments and try again. There is no penalty.';feedback.className='feedback bad';tone('');}
 }
-$('startBtn').addEventListener('click',()=>{$('welcome').classList.add('hidden');$('game').classList.remove('hidden');$('stage1').scrollIntoView({behavior:'smooth',block:'start'});});
+$('startBtn').addEventListener('click',()=>{document.body.classList.add('playing');$('welcome').classList.add('hidden');$('game').classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'});});
 $('check1').addEventListener('click',()=>checkNumber(1,8));
 $('check2').addEventListener('click',()=>checkNumber(2,16));
 $('answer1').addEventListener('keydown',e=>{if(e.key==='Enter')checkNumber(1,8)});
@@ -264,6 +290,7 @@ for(let i=1;i<=3;i++){
 }
 $('replayBtn').addEventListener('click',()=>{
  stage=0;
+ document.body.classList.remove('playing');
  $('complete').classList.add('hidden');$('welcome').classList.remove('hidden');
  for(let i=1;i<=3;i++){
   $('stage'+i).classList.toggle('hidden',i!==1);
